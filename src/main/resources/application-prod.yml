@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      pool-name: payflow-prod-pool
+      # Sized for real concurrent traffic; tune against actual load once measured.
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      # Logs a warning if a connection is checked out longer than this without
+      # being returned — the standard way to catch a connection leak (a
+      # forgotten close, a missing try-with-resources) before it exhausts the
+      # pool in production.
+      leak-detection-threshold: 30000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false

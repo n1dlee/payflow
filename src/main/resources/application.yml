@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: payflow
+  profiles:
+    active: dev
+  jackson:
+    serialization:
+      write-bigdecimal-as-plain: true
